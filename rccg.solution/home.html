@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution Centre | A Place of Hope & Transformation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sacred-gold': '#D4AF37',
+                        'deep-navy': '#0F172A',
+                        'warm-cream': '#FDFBF7',
+                        'charcoal': '#1E293B',
+                        'soft-gray': '#94A3B8'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'slow-zoom': 'slowZoom 20s linear infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slowZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Text Selection */
+        ::selection {
+            background: #D4AF37;
+            color: #0F172A;
+        }
+
+        /* Loader */
+        .loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: #0F172A;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        /* Reveal on Scroll Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #D4AF37;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        
+        /* Hover effect for links */
+        .hover-underline-animation {
+            display: inline-block;
+            position: relative;
+        }
+        .hover-underline-animation::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: #D4AF37;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .hover-underline-animation:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body class="bg-warm-cream text-charcoal font-sans antialiased overflow-x-hidden selection:bg-sacred-gold selection:text-deep-navy">
+
+    <!-- Page Loader -->
+    <div id="loader" class="loader-overlay">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-sacred-gold border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <h2 class="text-sacred-gold font-serif text-2xl tracking-widest">SOLUTION CENTRE</h2>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 lg:px-12 flex justify-between items-center text-white">
+        <a href="#" class="font-serif text-2xl lg:text-3xl font-bold tracking-wide z-50 relative group">
+            Solution<span class="text-sacred-gold">Centre</span>
+            <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-sacred-gold transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+            <a href="#home" class="hover-underline-animation text-sm uppercase tracking-widest hover:text-sacred-gold transition-colors">Home</a>
+            <a href="#about" class="hover-underline-animation text-sm uppercase tracking-widest hover:text-sacred-gold transition-colors">About</a>
+            <a href="#services" class="hover-underline-animation text-sm uppercase tracking-widest hover:text-sacred-gold transition-colors">Services</a>
+            <a href="#ministries" class="hover-underline-animation text-sm uppercase tracking-widest hover:text-sacred-gold transition-colors">Ministries</a>
+            <a href="#events" class="hover-underline-animation text-sm uppercase tracking-widest hover:text-sacred-gold transition-colors">Events</a>
+            <a href="#contact" class="px-6 py-2 border border-sacred-gold text-sacred-gold hover:bg-sacred-gold hover:text-deep-navy transition-all duration-300 text-sm uppercase tracking-widest">Contact Us</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden z-50 text-2xl focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-deep-navy z-40 transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center space-y-8">
+        <a href="#home" class="mobile-link text-2xl font-serif text-white hover:text-sacred-gold">Home</a>
+        <a href="#about" class="mobile-link text-2xl font-serif text-white hover:text-sacred-gold">About</a>
+        <a href="#services" class="mobile-link text-2xl font-serif text-white hover:text-sacred-gold">Services</a>
+        <a href="#ministries" class="mobile-link text-2xl font-serif text-white hover:text-sacred-gold">Ministries</a>
+        <a href="#events" class="mobile-link text-2xl font-serif text-white hover:text-sacred-gold">Events</a>
+        <a href="#contact" class="mobile-link text-2xl font-serif text-sacred-gold">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+        <!-- Background Image with Parallax -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1516450360452-931d115b6769?q=80&w=2070&auto=format&fit=crop" alt="Church Interior" class="w-full h-full object-cover opacity-60 animate-slow-zoom">
+            <div class="absolute inset-0 bg-gradient-to-b from-deep-navy/80 via-deep-navy/40 to-warm-cream"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
+            <p class="text-sacred-gold uppercase tracking-[0.3em] text-sm md:text-base mb-4 animate-fade-in-up" style="animation-delay: 0.2s;">Welcome to Solution Centre</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 leading-tight animate-fade-in-up" style="animation-delay: 0.4s;">
+                Finding Solutions <br>
+                <span class="italic font-light text-gray-300">Through Faith</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light animate-fade-in-up" style="animation-delay: 0.6s;">
+                A vibrant community where lives are transformed, hope is restored, and purpose is discovered. Join us this Sunday.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center animate-fade-in-up" style="animation-delay: 0.8s;">
+                <a href="#services" class="px-8 py-4 bg-sacred-gold text-deep-navy font-semibold uppercase tracking-wider hover:bg-white transition-colors duration-300 shadow-lg shadow-sacred-gold/20">
+                    Plan a Visit
+                </a>
+                <a href="https://www.youtube.com/@SolutionCentrePortHarcourt" class="px-8 py-4 border border-white text-white font-semibold uppercase tracking-wider hover:bg-white hover:text-deep-navy transition-colors duration-300 flex items-center justify-center gap-2">
+                    <i class="fas fa-play-circle"></i> Watch Live
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- Info Bar / Marquee -->
+    <div class="bg-sacred-gold text-deep-navy py-3 overflow-hidden whitespace-nowrap relative">
+        <div class="inline-block animate-[marquee_20s_linear_infinite]">
+            <span class="mx-8 font-semibold uppercase tracking-widest text-sm"><i class="fas fa-clock mr-2"></i> Sunday Service: 8:00 AM & 12:00 AM</span>
+            <span class="mx-8 font-semibold uppercase tracking-widest text-sm"><i class="fas fa-map-marker-alt mr-2"></i> Port-Harcourt Rivers State Nigeria</span>
+            <span class="mx-8 font-semibold uppercase tracking-widest text-sm"><i class="fas fa-phone mr-2"></i>08033104869 (Pastorate)</span>
+            <span class="mx-8 font-semibold uppercase tracking-widest text-sm"><i class="fas fa-phone mr-2"></i>08035055357 (Pastors wife)</span>
+            <span class="mx-8 font-semibold uppercase tracking-widest text-sm"><i class="fas fa-calendar mr-2"></i> Mid-week Service: Tuesdays/Thursday 5:30 PM</span>
+            <span class="mx-8 font-semibold uppercase tracking-widest text-sm"><i class="fas fa-child mr-2"></i> Kids Church Available</span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 lg:px-20 bg-warm-cream relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-sacred-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-deep-navy/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal relative">
+                <div class="relative z-10 rounded-sm overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=2070&auto=format&fit=crop" alt="Community Worship" class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+                <!-- Decorative Frame -->
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-sacred-gold z-0"></div>
+                <div class="absolute -bottom-6 -right-6 bg-deep-navy text-white p-6 shadow-xl z-20 max-w-xs">
+                    <p class="font-serif text-3xl text-sacred-gold mb-1">5+</p>
+                    <p class="text-sm uppercase tracking-widest">Years of Serving the Community</p>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <h4 class="text-sacred-gold uppercase tracking-widest font-bold mb-2">Who We Are</h4>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-deep-navy mb-6">A Church That Feels Like Home</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    At Solution Centre, we believe that every problem has a divine answer. Founded in 2003, we have grown from a small gathering in a living room to a thriving community of believers dedicated to spreading love, hope, and practical solutions to life's challenges.
+                </p>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    Our mission is simple: To connect people to the living God, build them up in faith, and send them out to impact the world. Whether you are new to faith or have been walking with God for decades, there is a place here for you.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-sacred-gold/10 flex items-center justify-center text-sacred-gold shrink-0">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-deep-navy">Love</h5>
+                            <p class="text-sm text-gray-500">Unconditional acceptance</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-sacred-gold/10 flex items-center justify-center text-sacred-gold shrink-0">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-deep-navy">Service</h5>
+                            <p class="text-sm text-gray-500">Helping our community</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#ministries" class="inline-flex items-center gap-2 text-deep-navy font-bold border-b-2 border-sacred-gold pb-1 hover:text-sacred-gold transition-colors">
+                    Learn More About Us <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Weekly Schedule -->
+    <section id="services" class="py-24 bg-deep-navy text-white relative">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h4 class="text-sacred-gold uppercase tracking-widest font-bold mb-2">Join Us</h4>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold">Weekly Services</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group relative bg-white/5 border border-white/10 p-8 hover:bg-sacred-gold/10 transition-all duration-500 reveal">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-sun text-4xl text-sacred-gold"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold mb-2 text-sacred-gold">Sunday Celebration</h3>
+                    <p class="text-gray-400 mb-6">Our main weekly gathering for worship, prayer, and powerful teaching.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-3"><i class="far fa-clock text-sacred-gold"></i> 8:00 AM - 12:00 AM</li>
+                        
+                        <li class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-sacred-gold"></i> Main Sanctuary</li>
+                    </ul>
+                    <div class="mt-8 w-full h-1 bg-white/10 overflow-hidden">
+                        <div class="h-full bg-sacred-gold w-0 group-hover:w-full transition-all duration-700"></div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative bg-white/5 border border-white/10 p-8 hover:bg-sacred-gold/10 transition-all duration-500 reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-book-open text-4xl text-sacred-gold"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold mb-2 text-sacred-gold">Tuesday Mid week service</h3>
+                    <p class="text-gray-400 mb-6">Diggin deep.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-3"><i class="far fa-clock text-sacred-gold"></i> Tuesday 5:30 PM</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-utensils text-sacred-gold"></i> A time to dig deep in Gods word and ask questions</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-child text-sacred-gold"></i> Church Premises</li>
+                    </ul>
+                    <div class="mt-8 w-full h-1 bg-white/10 overflow-hidden">
+                        <div class="h-full bg-sacred-gold w-0 group-hover:w-full transition-all duration-700"></div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative bg-white/5 border border-white/10 p-8 hover:bg-sacred-gold/10 transition-all duration-500 reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-praying-hands text-4xl text-sacred-gold"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold mb-2 text-sacred-gold">Faith Clinic</h3>
+                    <p class="text-gray-400 mb-6">Thursday Faith Clinic.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-3"><i class="far fa-calendar-alt text-sacred-gold"></i> Every Thusday we meet at the feet of Heaven</li>
+                        <li class="flex items-center gap-3"><i class="far fa-clock text-sacred-gold"></i> 5:30 PM - 6:30 PM</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-mug-hot text-sacred-gold"></i> Prayers  and intercessions</li>
+                    </ul>
+                    <div class="mt-8 w-full h-1 bg-white/10 overflow-hidden">
+                        <div class="h-full bg-sacred-gold w-0 group-hover:w-full transition-all duration-700"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ministries Grid -->
+    <section id="ministries" class="py-24 px-6 lg:px-20 bg-warm-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div class="max-w-2xl">
+                    <h4 class="text-sacred-gold uppercase tracking-widest font-bold mb-2">Get Involved</h4>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-deep-navy">Our Ministries</h2>
+                </div>
+                <a href="#" class="hidden md:inline-block text-deep-navy font-semibold border-b border-sacred-gold hover:text-sacred-gold transition-colors mt-4 md:mt-0">View All Ministries</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Ministry 1 -->
+                <div class="group relative h-80 overflow-hidden cursor-pointer reveal">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?q=80&w=1000&auto=format&fit=crop" alt="Kids" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep-navy via-deep-navy/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-sacred-gold rounded-full flex items-center justify-center text-deep-navy mb-4">
+                            <i class="fas fa-child text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-white mb-2">Kingdom Kids</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Fun, safe, and engaging environment for children ages 3-12 to learn about God's love.</p>
+                    </div>
+                </div>
+
+                <!-- Ministry 2 -->
+                <div class="group relative h-80 overflow-hidden cursor-pointer reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1000&auto=format&fit=crop" alt="Youth" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep-navy via-deep-navy/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-sacred-gold rounded-full flex items-center justify-center text-deep-navy mb-4">
+                            <i class="fas fa-fire text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-white mb-2">Youth Fire</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Empowering teenagers (13-19) to live boldly for Christ through relevant teaching and community.</p>
+                    </div>
+                </div>
+
+                <!-- Ministry 3 -->
+                <div class="group relative h-80 overflow-hidden cursor-pointer reveal" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1000&auto=format&fit=crop" alt="Women" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep-navy via-deep-navy/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-sacred-gold rounded-full flex items-center justify-center text-deep-navy mb-4">
+                            <i class="fas fa-female text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-white mb-2">Women of Worth</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">A sisterhood dedicated to spiritual growth, mentorship, and community outreach.</p>
+                    </div>
+                </div>
+
+                <!-- Ministry 4 -->
+                <div class="group relative h-80 overflow-hidden cursor-pointer reveal" style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop" alt="Men" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep-navy via-deep-navy/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-sacred-gold rounded-full flex items-center justify-center text-deep-navy mb-4">
+                            <i class="fas fa-male text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-white mb-2">Men of Valor</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Building strong men of integrity, leadership, and faith through fellowship and accountability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Slider -->
+    <section id="events" class="py-24 bg-deep-navy text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 reveal">
+                <div>
+                    <h4 class="text-sacred-gold uppercase tracking-widest font-bold mb-2">Calendar</h4>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold">Upcoming Events</h2>
+                </div>
+                <div class="flex gap-4 mt-6 md:mt-0">
+                    <button id="prevEvent" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-sacred-gold hover:border-sacred-gold hover:text-deep-navy transition-all">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button id="nextEvent" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-sacred-gold hover:border-sacred-gold hover:text-deep-navy transition-all">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Event Cards Container -->
+            <div class="relative">
+                <div id="eventsTrack" class="flex gap-6 transition-transform duration-500 ease-out">
+                    <!-- Event 1 -->
+                    <div class="min-w-[300px] md:min-w-[350px] bg-white/5 border border-white/10 p-0 hover:border-sacred-gold/50 transition-colors group">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-sacred-gold text-deep-navy px-3 py-1 font-bold text-sm">MAR 25</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-2 group-hover:text-sacred-gold transition-colors">Community Outreach</h3>
+                            <p class="text-gray-400 text-sm mb-4">Join us as we distribute food and supplies to families in need downtown.</p>
+                            <a href="" class="text-sacred-gold text-sm uppercase tracking-wider font-semibold hover:text-white transition-colors">Details <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="min-w-[300px] md:min-w-[350px] bg-white/5 border border-white/10 p-0 hover:border-sacred-gold/50 transition-colors group">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1514525253440-b393452e8d26?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-sacred-gold text-deep-navy px-3 py-1 font-bold text-sm">APR 02</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-2 group-hover:text-sacred-gold transition-colors">Worship Night</h3>
+                            <p class="text-gray-400 text-sm mb-4">An evening of uninterrupted worship and prayer. Bring your family and friends.</p>
+                            <a href="#" class="text-sacred-gold text-sm uppercase tracking-wider font-semibold hover:text-white transition-colors">Details <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Event 3 -->
+                    <div class="min-w-[300px] md:min-w-[350px] bg-white/5 border border-white/10 p-0 hover:border-sacred-gold/50 transition-colors group">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-sacred-gold text-deep-navy px-3 py-1 font-bold text-sm">APR 10</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-2 group-hover:text-sacred-gold transition-colors">Marriage Seminar</h3>
+                            <p class="text-gray-400 text-sm mb-4">Strengthening the foundation of marriage through biblical principles.</p>
+                            <a href="#" class="text-sacred-gold text-sm uppercase tracking-wider font-semibold hover:text-white transition-colors">Details <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Event 4 -->
+                    <div class="min-w-[300px] md:min-w-[350px] bg-white/5 border border-white/10 p-0 hover:border-sacred-gold/50 transition-colors group">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-sacred-gold text-deep-navy px-3 py-1 font-bold text-sm">APR 15</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-2 group-hover:text-sacred-gold transition-colors">Youth Camp</h3>
+                            <p class="text-gray-400 text-sm mb-4">Registration is open for our annual summer camp retreat in the mountains.</p>
+                            <a href="#" class="text-sacred-gold text-sm uppercase tracking-wider font-semibold hover:text-white transition-colors">Details <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                     <!-- Event 5 -->
+                     <div class="min-w-[300px] md:min-w-[350px] bg-white/5 border border-white/10 p-0 hover:border-sacred-gold/50 transition-colors group">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-sacred-gold text-deep-navy px-3 py-1 font-bold text-sm">APR 20</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-2 group-hover:text-sacred-gold transition-colors">Baptism Sunday</h3>
+                            <p class="text-gray-400 text-sm mb-4">Celebrate new life in Christ with water baptisms after the second service.</p>
+                            <a href="#" class="text-sacred-gold text-sm uppercase tracking-wider font-semibold hover:text-white transition-colors">Details <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Stream Section -->
+    <section id="live" class="py-24 px-6 lg:px-20 bg-warm-cream relative">
+        <div class="max-w-5xl mx-auto text-center reveal">
+            <div class="inline-block p-3 rounded-full bg-red-100 text-red-600 mb-6 animate-pulse">
+                <span class="flex items-center gap-2 font-bold uppercase tracking-widest text-xs px-2">
+                <a href="https://www.youtube.com/@SolutionCentrePortHarcourt"><span class="w-2 h-2 rounded-full bg-red-600"></span> Live Now</a>       
+                </span>
+            </div>
+            <h2 class="text-4xl md:text-6xl font-serif font-bold text-deep-navy mb-6">Join Us Online</h2>
+            <p class="text-gray-600 text-lg mb-10 max-w-2xl mx-auto">Can't make it in person? Experience Solution Centre live from anywhere in the world. Our live stream starts every Sunday at 8:00 AM and 12:00 AM.</p>
+            
+            <div class="relative aspect-video bg-deep-navy rounded-lg overflow-hidden shadow-2xl group cursor-pointer border-4 border-white">
+                <!-- Placeholder for Video -->
+                <img src="https://images.unsplash.com/photo-1516450360452-931d115b6769?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-50 group-hover:opacity-40 transition-opacity">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-20 h-20 bg-sacred-gold rounded-full flex items-center justify-center text-deep-navy text-2xl pl-1 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent text-left">
+                    <p class="text-white font-serif text-xl">Sunday Morning Service</p>
+                    <p class="text-sacred-gold text-sm">Streaming Live</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex justify-center gap-4">
+                <button class="px-6 py-3 bg-deep-navy text-white rounded hover:bg-sacred-gold hover:text-deep-navy transition-colors">
+                <a href="https://www.youtube.com/@SolutionCentrePortHarcourt"><i class="fab fa-youtube mr-2"></i> YouTube</a>                         
+                </button>
+                <button class="px-6 py-3 bg-deep-navy text-white rounded hover:bg-sacred-gold hover:text-deep-navy transition-colors">
+                    <i class="fab fa-facebook mr-2"></i> Facebook
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="bg-deep-navy text-white pt-24 pb-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <!-- Brand -->
+            <div>
+                <a href="#" class="font-serif text-3xl font-bold tracking-wide mb-6 block">
+                    Solution<span class="text-sacred-gold">Centre</span>
+                </a>
+                <p class="text-gray-400 mb-6">A place where faith meets life, and life finds purpose. Join our family today.</p>
+               
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-sacred-gold font-serif text-xl mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li><a href="#about" class="hover:text-sacred-gold transition-colors">About Us</a></li>
+                    <li><a href="#services" class="hover:text-sacred-gold transition-colors">Service Times</a></li>
+                    <li><a href="#ministries" class="hover:text-sacred-gold transition-colors">Ministries</a></li>
+                    <li><a href="#events" class="hover:text-sacred-gold transition-colors">Events Calendar</a></li>
+                    <li><a href="#" class="hover:text-sacred-gold transition-colors">Give Online</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h4 class="text-sacred-gold font-serif text-xl mb-6">Contact Us</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-map-marker-alt mt-1 text-sacred-gold"></i>
+                        <span>Port-Harcourt,<br>Rivers State Nigeria</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-phone text-sacred-gold"></i>
+                        <span>0803304869</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-envelope text-sacred-gold"></i>
+                        <span>rccgsolutioncenter18@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h4 class="text-sacred-gold font-serif text-xl mb-6">Stay Updated</h4>
+                <p class="text-gray-400 mb-4 text-sm">Subscribe to our weekly newsletter for updates and inspiration.</p>
+                <form class="flex flex-col gap-3" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" placeholder="Your Email Address" class="bg-white/5 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-sacred-gold transition-colors">
+                    <button type="submit" class="bg-sacred-gold text-deep-navy font-bold uppercase tracking-wider py-3 hover:bg-white transition-colors">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 Solution Centre Church. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-dark', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('glass-dark', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        mobileBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                mobileBtn.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('translate-x-full');
+                mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Add slight delay to outline for fluid feel
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover effects for cursor
+        const interactiveElements = document.querySelectorAll('a, button, .group');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.backgroundColor = 'rgba(212, 175, 55, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Events Slider Logic
+        const track = document.getElementById('eventsTrack');
+        const prevBtn = document.getElementById('prevEvent');
+        const nextBtn = document.getElementById('nextEvent');
+        let scrollPosition = 0;
+
+        nextBtn.addEventListener('click', () => {
+            const cardWidth = track.children[0].offsetWidth + 24; // width + gap
+            const maxScroll = track.scrollWidth - track.clientWidth;
+            
+            scrollPosition += cardWidth;
+            if (scrollPosition > maxScroll) scrollPosition = 0; // Loop back
+            
+            track.style.transform = `translateX(-${scrollPosition}px)`;
+        });
+
+        prevBtn.addEventListener('click', () => {
+            const cardWidth = track.children[0].offsetWidth + 24;
+            
+            scrollPosition -= cardWidth;
+            if (scrollPosition < 0) {
+                const maxScroll = track.scrollWidth - track.clientWidth;
+                scrollPosition = maxScroll;
+            }
+            
+            track.style.transform = `translateX(-${scrollPosition}px)`;
+        });
+
+        // Marquee Animation Style Injection
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes marquee {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+    </script>
+</body>
+</html>
